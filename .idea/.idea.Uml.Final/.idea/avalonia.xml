@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="Uml.Final/App.axaml" value="Uml.Final/Uml.Final.csproj" />
+        <entry key="Uml.Final/Views/HomeView.axaml" value="Uml.Final/Uml.Final.csproj" />
+        <entry key="Uml.Final/Views/MainWindow.axaml" value="Uml.Final/Uml.Final.csproj" />
+        <entry key="Uml.Final/Views/NbtView.axaml" value="Uml.Final/Uml.Final.csproj" />
+      </map>
+    </option>
+  </component>
+</project>

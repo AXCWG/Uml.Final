@@ -1,0 +1,41 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Uml.Final.Views.NbtView"
+             xmlns:vm="using:Uml.Final.ViewModels"
+             xmlns:nbt="using:fNbt"
+             >
+    <UserControl.DataContext>
+        <vm:NbtViewViewModel></vm:NbtViewViewModel>
+    </UserControl.DataContext>
+    <Grid >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Button Click="Button_OnClick_LoadFile" Content="Load NBT File"></Button>
+        <TreeView Grid.Row="1" ItemsSource="{Binding MainNbt?.RootTag}" x:DataType="vm:NbtViewViewModel">
+            <TreeView.DataTemplates>
+                <TreeDataTemplate DataType="vm:NbtView" ItemsSource="{Binding    }">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Name}"></TextBlock>
+                    </StackPanel>
+                </TreeDataTemplate>
+                <TreeDataTemplate DataType="nbt:NbtList" ItemsSource="{Binding .}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Name}"></TextBlock>
+                    </StackPanel>
+                </TreeDataTemplate>
+                <DataTemplate DataType="nbt:NbtTag">
+                    <StackPanel Orientation="Horizontal" >
+                        <TextBlock Text="{Binding Name}"></TextBlock><TextBlock Text=":"></TextBlock><TextBlock Text="{Binding StringValue}"></TextBlock>
+                    </StackPanel>
+                </DataTemplate>
+            </TreeView.DataTemplates>
+        </TreeView>
+        
+    </Grid>
+    
+</UserControl>
